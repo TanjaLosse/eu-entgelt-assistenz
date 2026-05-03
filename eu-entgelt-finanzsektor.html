@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU Entgelttransparenz | Finanzdienstleister Assistent | Eurogroup Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark-blue: #003366;
+    --mid-blue: #004a94;
+    --light-blue: #e8eef6;
+    --accent-blue: #0066cc;
+    --red: #cc0000;
+    --red-light: #fdf0f0;
+    --white: #ffffff;
+    --gray-100: #f7f8fa;
+    --gray-200: #eaecef;
+    --gray-400: #9aa0aa;
+    --gray-700: #3d4451;
+    --text: #1a2033;
+    --gold: #b8860b;
+    --gold-light: #faf6e8;
+    --shadow-sm: 0 2px 8px rgba(0,51,102,0.08);
+    --shadow-md: 0 4px 20px rgba(0,51,102,0.12);
+    --shadow-lg: 0 8px 40px rgba(0,51,102,0.18);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--gray-100);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--dark-blue);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--red);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text .company { font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 1.5px; text-transform: uppercase; }
+  .logo-text .product { font-size: 15px; color: white; font-weight: 600; }
+
+  .header-right { display: flex; align-items: center; gap: 12px; }
+
+  .header-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .sector-badge {
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.5} }
+
+  /* LAYOUT */
+  .app-container { display: flex; flex: 1; height: calc(100vh - 64px); }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 300px;
+    background: white;
+    border-right: 1px solid var(--gray-200);
+    display: flex; flex-direction: column;
+    overflow: hidden; flex-shrink: 0;
+  }
+
+  .sidebar-header {
+    padding: 20px 20px 14px;
+    border-bottom: 1px solid var(--gray-200);
+    background: linear-gradient(135deg, var(--dark-blue), var(--mid-blue));
+  }
+
+  .sidebar-header h2 { font-family: 'Playfair Display', serif; font-size: 16px; color: white; margin-bottom: 3px; }
+  .sidebar-header p { font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+  .progress-stepper { padding: 14px 20px; border-bottom: 1px solid var(--gray-200); }
+  .progress-bar-wrap { background: var(--gray-200); border-radius: 4px; height: 4px; margin-bottom: 6px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--red), #e63939); border-radius: 4px; transition: width 0.5s ease; }
+  .progress-label { font-size: 11px; color: var(--gray-400); display: flex; justify-content: space-between; }
+
+  .context-panel { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .context-panel h3 { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 10px; }
+
+  .context-item {
+    padding: 8px 10px;
+    background: var(--light-blue);
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .context-item .ci-label { font-weight: 700; color: var(--dark-blue); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .context-item .ci-value { color: var(--gray-700); margin-top: 1px; line-height: 1.4; }
+
+  .risk-alert {
+    background: var(--red-light);
+    border: 1px solid rgba(204,0,0,0.2);
+    border-left: 3px solid var(--red);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    color: #8b0000;
+    line-height: 1.5;
+  }
+
+  .risk-alert .risk-title { font-weight: 700; margin-bottom: 2px; }
+
+  .context-empty { text-align: center; padding: 28px 12px; color: var(--gray-400); font-size: 12px; }
+  .context-empty .icon { font-size: 28px; margin-bottom: 8px; }
+
+  .api-panel {
+    padding: 14px 20px;
+    border-top: 1px solid var(--gray-200);
+    background: var(--gray-100);
+  }
+  .api-panel label { font-size: 10px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 5px; }
+  .api-input-wrap { display: flex; gap: 5px; }
+  .api-input-wrap input { flex: 1; padding: 7px 9px; font-size: 11px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); font-family: monospace; background: white; color: var(--text); outline: none; }
+  .api-input-wrap input:focus { border-color: var(--mid-blue); }
+  .api-save-btn { padding: 7px 11px; background: var(--dark-blue); color: white; border: none; border-radius: var(--radius-sm); font-size: 11px; cursor: pointer; font-weight: 700; }
+  .api-save-btn:hover { background: var(--mid-blue); }
+  .api-status { font-size: 10px; margin-top: 3px; }
+  .api-status.ok { color: #22c55e; }
+  .api-status.err { color: var(--red); }
+
+  /* MAIN */
+  .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .screen { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+  .screen.active { display: flex; }
+
+  /* ===== ONBOARDING ===== */
+  #screen-onboarding { align-items: center; justify-content: flex-start; padding: 24px; overflow-y: auto; background: var(--gray-100); }
+
+  .onboarding-card {
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+    max-width: 700px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .onboarding-hero {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, #005bb5 100%);
+    padding: 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .onboarding-hero::before {
+    content: ''; position: absolute; right: -50px; top: -50px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.04); border-radius: 50%;
+  }
+  .onboarding-hero::after {
+    content: ''; position: absolute; right: 30px; bottom: -70px;
+    width: 160px; height: 160px;
+    background: rgba(204,0,0,0.12); border-radius: 50%;
+  }
+
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; position: relative; z-index: 1; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 12px; text-transform: uppercase;
+  }
+  .hero-tag.red { background: var(--red); color: white; }
+  .hero-tag.outline { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.9); }
+
+  .onboarding-hero h1 { font-family: 'Playfair Display', serif; font-size: 24px; color: white; margin-bottom: 8px; position: relative; z-index: 1; }
+  .onboarding-hero p { font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.6; position: relative; z-index: 1; max-width: 500px; }
+
+  .onboarding-body { padding: 28px 40px; }
+
+  /* Section dividers */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 24px 0 20px;
+    font-size: 11px; font-weight: 700; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--gray-200);
+  }
+
+  .question-block { margin-bottom: 22px; }
+
+  .q-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+
+  .q-num {
+    width: 26px; height: 26px; min-width: 26px;
+    background: var(--dark-blue); color: white;
+    border-radius: 50%; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .q-num.done { background: #22c55e; }
+
+  .q-text { font-size: 14px; font-weight: 600; color: var(--dark-blue); line-height: 1.4; }
+  .q-sub { font-size: 11px; color: var(--gray-400); margin-top: 2px; line-height: 1.5; }
+
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 6px; }
+  .options-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .options-grid.single { grid-template-columns: 1fr; }
+
+  .opt-btn {
+    padding: 9px 12px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    background: white; font-size: 12px; color: var(--gray-700);
+    cursor: pointer; text-align: left;
+    transition: all 0.15s;
+    font-family: inherit;
+    display: flex; align-items: center; gap: 7px;
+    line-height: 1.35;
+  }
+  .opt-btn:hover { border-color: var(--mid-blue); color: var(--dark-blue); background: var(--light-blue); }
+  .opt-btn.selected { border-color: var(--dark-blue); background: var(--light-blue); color: var(--dark-blue); font-weight: 600; }
+  .opt-btn .opt-icon { font-size: 15px; flex-shrink: 0; }
+
+  .q-input {
+    width: 100%; padding: 9px 12px;
+    border: 2px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-size: 13px; font-family: inherit; color: var(--text);
+    outline: none; transition: border-color 0.15s; background: white; margin-top: 6px;
+  }
+  .q-input:focus { border-color: var(--mid-blue); }
+
+  .checkbox-group { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+
+  .check-opt {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px;
+    border: 2px solid var(--gray-200); border-radius: var(--radius-sm);
+    cursor: pointer; transition: all 0.15s; background: white;
+  }
+  .check-opt:hover { border-color: var(--mid-blue); background: var(--light-blue); }
+  .check-opt.checked { border-color: var(--dark-blue); background: var(--light-blue); }
+
+  .check-box {
+    width: 17px; height: 17px; border: 2px solid var(--gray-200);
+    border-radius: 4px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .check-opt.checked .check-box { border-color: var(--dark-blue); background: var(--dark-blue); }
+  .check-box-inner { width: 9px; height: 9px; background: white; border-radius: 2px; display: none; }
+  .check-opt.checked .check-box-inner { display: block; }
+  .check-label { font-size: 12px; color: var(--gray-700); line-height: 1.4; }
+
+  /* AT-Warning inline */
+  .at-warning {
+    background: var(--gold-light);
+    border: 1px solid rgba(184,134,11,0.3);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #5a4000;
+    line-height: 1.5;
+    margin-top: 8px;
+    display: none;
+  }
+  .at-warning.show { display: block; }
+
+  .cta-section {
+    padding: 20px 40px;
+    background: var(--gray-100);
+    border-top: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .cta-note { font-size: 11px; color: var(--gray-400); max-width: 340px; line-height: 1.5; }
+
+  .btn-start {
+    padding: 13px 28px;
+    background: var(--red); color: white;
+    border: none; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    font-family: inherit; letter-spacing: 0.3px;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  .btn-start:hover { background: #aa0000; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(204,0,0,0.3); }
+  .btn-start:disabled { background: var(--gray-400); cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* ===== CHAT SCREEN ===== */
+  #screen-chat { flex-direction: column; height: 100%; }
+
+  .chat-topbar {
+    background: white; border-bottom: 1px solid var(--gray-200);
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .chat-topbar-left { display: flex; align-items: center; gap: 12px; }
+  .chat-topbar-icon {
+    width: 34px; height: 34px; background: var(--dark-blue);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  }
+  .chat-topbar h2 { font-size: 15px; font-weight: 600; color: var(--dark-blue); }
+  .chat-topbar p { font-size: 11px; color: var(--gray-400); }
+
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+  .country-flag {
+    font-size: 18px;
+    background: var(--light-blue);
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+
+  .btn-reset {
+    padding: 7px 14px;
+    background: transparent; border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm); font-size: 12px; color: var(--gray-700);
+    cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; gap: 5px; transition: all 0.15s;
+  }
+  .btn-reset:hover { background: var(--gray-100); }
+
+  .messages-wrap {
+    flex: 1; overflow-y: auto; padding: 24px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  .msg { display: flex; gap: 10px; max-width: 860px; animation: fadeIn 0.3s ease; }
+  .msg.user { flex-direction: row-reverse; align-self: flex-end; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  .msg-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .msg.assistant .msg-avatar { background: var(--dark-blue); color: white; }
+  .msg.user .msg-avatar { background: var(--red); color: white; }
+
+  .msg-bubble {
+    border-radius: 14px; padding: 12px 16px;
+    font-size: 13.5px; line-height: 1.65; max-width: 660px;
+  }
+  .msg.assistant .msg-bubble {
+    background: white; box-shadow: var(--shadow-sm);
+    border-bottom-left-radius: 4px; color: var(--text);
+  }
+  .msg.user .msg-bubble {
+    background: var(--dark-blue); color: white; border-bottom-right-radius: 4px;
+  }
+
+  .msg-bubble p { margin-bottom: 9px; }
+  .msg-bubble p:last-child { margin-bottom: 0; }
+
+  .art-ref {
+    display: inline-block;
+    background: var(--light-blue); color: var(--mid-blue);
+    font-size: 11px; font-weight: 700;
+    padding: 1px 6px; border-radius: 4px;
+    border: 1px solid rgba(0,74,148,0.15);
+  }
+
+  .country-note {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #f0f7f0; color: #1a5c1a;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 8px;
+    border: 1px solid rgba(0,100,0,0.15);
+    margin-top: 8px;
+  }
+
+  .at-risk-note {
+    display: flex; align-items: flex-start; gap: 6px;
+    background: var(--gold-light); color: #5a4000;
+    font-size: 11px; padding: 8px 10px;
+    border-radius: 8px; margin-top: 10px;
+    border-left: 3px solid var(--gold); line-height: 1.5;
+  }
+
+  .disclaimer-note {
+    display: flex; align-items: flex-start; gap: 6px;
+    background: var(--red-light); color: #8b0000;
+    font-size: 11px; padding: 8px 10px;
+    border-radius: 8px; margin-top: 10px;
+    border-left: 3px solid var(--red); line-height: 1.5;
+  }
+
+  .typing-indicator {
+    display: flex; align-items: center; gap: 4px;
+    padding: 12px 16px; background: white;
+    border-radius: 14px; border-bottom-left-radius: 4px;
+    box-shadow: var(--shadow-sm); width: fit-content;
+  }
+  .typing-dot { width: 6px; height: 6px; background: var(--gray-400); border-radius: 50%; animation: typingBounce 1.2s infinite; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce { 0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)} }
+
+  .suggested-qs { padding: 0 24px 14px; }
+  .suggested-qs-label { font-size: 10px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px; }
+  .sq-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .sq-btn {
+    padding: 6px 12px; background: white;
+    border: 1px solid var(--gray-200); border-radius: 16px;
+    font-size: 11.5px; color: var(--dark-blue); cursor: pointer;
+    font-family: inherit; transition: all 0.15s;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .sq-btn:hover { border-color: var(--mid-blue); background: var(--light-blue); }
+
+  .chat-input-area { background: white; border-top: 1px solid var(--gray-200); padding: 14px 24px; }
+  .chat-input-wrap {
+    display: flex; gap: 8px; align-items: flex-end;
+    background: var(--gray-100); border: 2px solid var(--gray-200);
+    border-radius: 12px; padding: 9px 12px; transition: border-color 0.15s;
+  }
+  .chat-input-wrap:focus-within { border-color: var(--mid-blue); background: white; }
+
+  #chat-input {
+    flex: 1; border: none; background: transparent;
+    font-size: 13.5px; font-family: inherit; color: var(--text);
+    resize: none; outline: none; line-height: 1.5;
+    max-height: 100px; min-height: 22px;
+  }
+  #chat-input::placeholder { color: var(--gray-400); }
+
+  .send-btn {
+    width: 34px; height: 34px; background: var(--dark-blue);
+    border: none; border-radius: 9px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.15s;
+  }
+  .send-btn:hover { background: var(--mid-blue); }
+  .send-btn:disabled { background: var(--gray-200); cursor: not-allowed; }
+
+  .chat-input-footer { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; color: var(--gray-400); }
+
+  .welcome-msg {
+    background: linear-gradient(135deg, var(--dark-blue), #005bb5);
+    border-radius: 14px; padding: 20px 22px; color: white; margin-bottom: 6px;
+  }
+  .welcome-msg h3 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 7px; }
+  .welcome-msg p { font-size: 12.5px; color: rgba(255,255,255,0.78); line-height: 1.6; }
+
+  .context-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+  .ctx-chip {
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+    color: white; font-size: 11px; padding: 3px 9px; border-radius: 10px;
+  }
+  .ctx-chip.warning { background: rgba(184,134,11,0.35); border-color: rgba(255,200,50,0.4); }
+  .ctx-chip.danger { background: rgba(204,0,0,0.35); border-color: rgba(255,100,100,0.3); }
+
+  .disclaimer-bar {
+    background: var(--dark-blue); color: rgba(255,255,255,0.45);
+    font-size: 10px; text-align: center; padding: 5px; flex-shrink: 0;
+  }
+
+  .toast {
+    position: fixed; bottom: 20px; right: 20px;
+    background: var(--dark-blue); color: white;
+    padding: 10px 18px; border-radius: var(--radius-sm);
+    font-size: 12px; box-shadow: var(--shadow-lg);
+    display: none; align-items: center; gap: 7px; z-index: 999;
+  }
+  .toast.show { display: flex; }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L3 7v10l9 5 9-5V7L12 2z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M12 2v20M3 7l9 5 9-5" stroke="white" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="company">Eurogroup Consulting</span>
+      <span class="product">Entgelttransparenz · Finanzdienstleister</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="sector-badge">🏦 Finanzsektor</div>
+    <div class="header-badge"><div class="badge-dot"></div>EU-RL 2023/970</div>
+  </div>
+</header>
+
+<div class="app-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Unternehmensprofil</h2>
+      <p>Ihre Angaben werden für die gesamte Session kontextbezogen berücksichtigt.</p>
+    </div>
+
+    <div class="progress-stepper">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="progress-label">
+        <span id="progress-text">Noch nicht gestartet</span>
+        <span id="progress-pct">0%</span>
+      </div>
+    </div>
+
+    <div class="context-panel" id="context-panel">
+      <h3>Profildaten</h3>
+      <div class="context-empty">
+        <div class="icon">🏦</div>
+        <div>Profil noch nicht ausgefüllt. Bitte vervollständigen Sie das Unternehmens-Kurzprofil.</div>
+      </div>
+    </div>
+
+    <div class="api-panel">
+      <label>Anthropic API-Key</label>
+      <div class="api-input-wrap">
+        <input type="password" id="api-key-input" placeholder="sk-ant-..." />
+        <button class="api-save-btn" onclick="saveApiKey()">OK</button>
+      </div>
+      <div class="api-status" id="api-status"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- ONBOARDING -->
+    <div class="screen active" id="screen-onboarding">
+      <div class="onboarding-card">
+
+        <div class="onboarding-hero">
+          <div class="hero-tags">
+            <span class="hero-tag red">⚖️ EU-RL 2023/970</span>
+            <span class="hero-tag outline">🏦 Banken</span>
+            <span class="hero-tag outline">🛡️ Versicherungen</span>
+            <span class="hero-tag outline">🔧 Finanzdienstleister</span>
+          </div>
+          <h1>Unternehmens-Kurzprofil</h1>
+          <p>Für präzise, auf Ihren Finanzsektor-Kontext zugeschnittene Antworten zur EU-Entgelttransparenzrichtlinie – inkl. relevanter Tarifverträge für Deutschland und Österreich.</p>
+        </div>
+
+        <div class="onboarding-body">
+
+          <div class="section-divider">Standort & Institut</div>
+
+          <!-- Q1: Land -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-1">1</div>
+              <div>
+                <div class="q-text">In welchem Land ist Ihr Unternehmen tätig?</div>
+                <div class="q-sub">Maßgeblich für die nationale Umsetzungsgesetzgebung und anwendbare Tarifverträge</div>
+              </div>
+            </div>
+            <div class="options-grid cols-3">
+              <button class="opt-btn" data-q="1" data-v="Deutschland" onclick="selectOpt(this)"><span class="opt-icon">🇩🇪</span> Deutschland</button>
+              <button class="opt-btn" data-q="1" data-v="Österreich" onclick="selectOpt(this)"><span class="opt-icon">🇦🇹</span> Österreich</button>
+              <button class="opt-btn" data-q="1" data-v="Deutschland und Österreich" onclick="selectOpt(this)"><span class="opt-icon">🇪🇺</span> Beide</button>
+            </div>
+          </div>
+
+          <!-- Q2: Institutstyp -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-2">2</div>
+              <div>
+                <div class="q-text">Welchen Institutstyp beschreibt Ihr Unternehmen am besten?</div>
+                <div class="q-sub">Relevant für die Bestimmung des anwendbaren Tarifvertrags</div>
+              </div>
+            </div>
+            <div class="options-grid">
+              <button class="opt-btn" data-q="2" data-v="Privatbank (AGV Banken)" onclick="selectOpt(this)"><span class="opt-icon">🏛️</span> Privatbank (AGV Banken)</button>
+              <button class="opt-btn" data-q="2" data-v="Sparkasse (TVöD-S)" onclick="selectOpt(this)"><span class="opt-icon">🏦</span> Sparkasse (TVöD-S)</button>
+              <button class="opt-btn" data-q="2" data-v="Volksbank / Genossenschaftsbank" onclick="selectOpt(this)"><span class="opt-icon">🤝</span> Volksbank / Genossenschaftsbank</button>
+              <button class="opt-btn" data-q="2" data-v="Öffentliche Bank / Förderbank" onclick="selectOpt(this)"><span class="opt-icon">🏗️</span> Öffentl. Bank / Förderbank</button>
+              <button class="opt-btn" data-q="2" data-v="Versicherungsunternehmen" onclick="selectOpt(this)"><span class="opt-icon">🛡️</span> Versicherungsunternehmen</button>
+              <button class="opt-btn" data-q="2" data-v="Finanzdienstleister / Service-GmbH" onclick="selectOpt(this)"><span class="opt-icon">🔧</span> Finanzdienstleister / Service-GmbH</button>
+            </div>
+          </div>
+
+          <!-- Q3: Größe -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-3">3</div>
+              <div>
+                <div class="q-text">Wie viele Mitarbeitende sind in Ihrem Unternehmen tätig?</div>
+                <div class="q-sub">Bestimmt Berichtspflicht und -frequenz gem. Art. 9 der Richtlinie</div>
+              </div>
+            </div>
+            <div class="options-grid">
+              <button class="opt-btn" data-q="3" data-v="Unter 100 MA" onclick="selectOpt(this)"><span class="opt-icon">🏠</span> Unter 100</button>
+              <button class="opt-btn" data-q="3" data-v="100–149 MA" onclick="selectOpt(this)"><span class="opt-icon">🏢</span> 100 – 149</button>
+              <button class="opt-btn" data-q="3" data-v="150–249 MA" onclick="selectOpt(this)"><span class="opt-icon">🏢</span> 150 – 249</button>
+              <button class="opt-btn" data-q="3" data-v="250–499 MA" onclick="selectOpt(this)"><span class="opt-icon">🏗️</span> 250 – 499</button>
+              <button class="opt-btn" data-q="3" data-v="500–999 MA" onclick="selectOpt(this)"><span class="opt-icon">🌐</span> 500 – 999</button>
+              <button class="opt-btn" data-q="3" data-v="1.000+ MA" onclick="selectOpt(this)"><span class="opt-icon">🌍</span> 1.000+</button>
+            </div>
+          </div>
+
+          <div class="section-divider">Tarifstruktur & AT-Mitarbeitende</div>
+
+          <!-- Q4: Tarifbindung -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-4">4</div>
+              <div>
+                <div class="q-text">Besteht eine Tarifbindung, und wenn ja, welcher Tarifvertrag gilt?</div>
+                <div class="q-sub">Tarifverträge entbinden NICHT von allen Pflichten der Richtlinie – auch tarifgebundene Institute haben Handlungsbedarf</div>
+              </div>
+            </div>
+            <div class="options-grid single">
+              <button class="opt-btn" data-q="4" data-v="Ja – Tarifvertrag privates Bankgewerbe (AGV Banken)" onclick="selectOpt(this)">🇩🇪 TV privates Bankgewerbe (AGV Banken)</button>
+              <button class="opt-btn" data-q="4" data-v="Ja – TVöD-S (Sparkassen)" onclick="selectOpt(this)">🇩🇪 TVöD-S (Sparkassen)</button>
+              <button class="opt-btn" data-q="4" data-v="Ja – TVöD-BT-B (öffentliche / Förderbanken)" onclick="selectOpt(this)">🇩🇪 TVöD-BT-B (öffentl. Banken / KfW)</button>
+              <button class="opt-btn" data-q="4" data-v="Ja – TV Genossenschaftliche Banken (BVR)" onclick="selectOpt(this)">🇩🇪 TV Genossenschaftliche Banken (BVR)</button>
+              <button class="opt-btn" data-q="4" data-v="Ja – Tarifvertrag Versicherungsgewerbe (AGV)" onclick="selectOpt(this)">🇩🇪 TV Versicherungsgewerbe (AGV)</button>
+              <button class="opt-btn" data-q="4" data-v="Ja – KV Banken und Bankiers (Österreich)" onclick="selectOpt(this)">🇦🇹 KV Banken und Bankiers (WKÖ)</button>
+              <button class="opt-btn" data-q="4" data-v="Ja – KV Versicherungsangestellte (Österreich)" onclick="selectOpt(this)">🇦🇹 KV Versicherungsangestellte (WKÖ)</button>
+              <button class="opt-btn" data-q="4" data-v="Haustarifvertrag" onclick="selectOpt(this)">🏢 Haustarifvertrag / Konzerntarifvertrag</button>
+              <button class="opt-btn" data-q="4" data-v="Keine Tarifbindung" onclick="selectOpt(this)">❌ Keine Tarifbindung</button>
+            </div>
+          </div>
+
+          <!-- Q5: AT-Anteil -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-5">5</div>
+              <div>
+                <div class="q-text">Wie hoch ist der Anteil außertariflicher (AT) Mitarbeitender?</div>
+                <div class="q-sub">AT-Angestellte sind ein zentrales Risikofeld – fehlende Entgeltstrukturen sind eine der häufigsten Schwachstellen im Finanzsektor</div>
+              </div>
+            </div>
+            <div class="options-grid">
+              <button class="opt-btn" data-q="5" data-v="Kein / kaum AT-Personal (unter 5%)" onclick="selectOpt(this, true)"><span class="opt-icon">✅</span> Kein / kaum AT (unter 5%)</button>
+              <button class="opt-btn" data-q="5" data-v="Geringer AT-Anteil (5–15%)" onclick="selectOpt(this, true)"><span class="opt-icon">🟡</span> Geringer AT-Anteil (5–15%)</button>
+              <button class="opt-btn" data-q="5" data-v="Mittlerer AT-Anteil (15–30%)" onclick="selectOpt(this, true)"><span class="opt-icon">🟠</span> Mittlerer AT-Anteil (15–30%)</button>
+              <button class="opt-btn" data-q="5" data-v="Hoher AT-Anteil (über 30%)" onclick="selectOpt(this, true)"><span class="opt-icon">🔴</span> Hoher AT-Anteil (über 30%)</button>
+            </div>
+            <div class="at-warning" id="at-warning">
+              ⚠️ <strong>Erhöhter Handlungsbedarf:</strong> Bei einem mittleren bis hohen AT-Anteil besteht besonderes Risiko: AT-Gehälter sind oft individuell verhandelt und nicht in strukturierte Entgeltbänder eingebettet. Die Richtlinie verlangt jedoch, dass auch AT-Entgelte auf Basis objektiver, geschlechtsneutraler Kriterien erklärbar sind – sowohl für Auskunftsanfragen (Art. 7) als auch für Berichte (Art. 9).
+            </div>
+          </div>
+
+          <!-- Q6: AT-Dokumentation -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-6">6</div>
+              <div>
+                <div class="q-text">Sind AT-Gehälter in strukturierten Entgeltbändern/-bandbreiten dokumentiert?</div>
+                <div class="q-sub">Ohne Dokumentation keine Nachweisfähigkeit bei Auskunfts- und Berichtspflichten</div>
+              </div>
+            </div>
+            <div class="options-grid">
+              <button class="opt-btn" data-q="6" data-v="Ja, vollständig in Entgeltbändern" onclick="selectOpt(this)"><span class="opt-icon">✅</span> Ja, vollständig</button>
+              <button class="opt-btn" data-q="6" data-v="Teilweise / nur für Führungskräfte" onclick="selectOpt(this)"><span class="opt-icon">🔶</span> Teilweise</button>
+              <button class="opt-btn" data-q="6" data-v="Nein, AT-Gehälter individuell ohne Struktur" onclick="selectOpt(this)"><span class="opt-icon">❌</span> Nein, keine Struktur</button>
+              <button class="opt-btn" data-q="6" data-v="Kein AT-Personal vorhanden" onclick="selectOpt(this)"><span class="opt-icon">➖</span> Kein AT-Personal</button>
+            </div>
+          </div>
+
+          <div class="section-divider">Variable Vergütung & Entgeltstruktur</div>
+
+          <!-- Q7: Variable Vergütung -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-7">7</div>
+              <div>
+                <div class="q-text">Welche Formen variabler Vergütung kommen in Ihrem Unternehmen vor?</div>
+                <div class="q-sub">Variable Bestandteile sind laut Richtlinie Teil des Entgelts und müssen in Berichte einbezogen werden (Art. 9) – Mehrfachauswahl möglich</div>
+              </div>
+            </div>
+            <div class="checkbox-group">
+              <div class="check-opt" onclick="toggleCheck(this, '7')" data-v="Jahresbonus / Performance-Bonus"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">💰 Jahresbonus / Performance-Bonus</span></div>
+              <div class="check-opt" onclick="toggleCheck(this, '7')" data-v="Vertriebsprovisionen / Zielvereinbarungsprämien"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">📈 Vertriebsprovisionen / Zielvereinbarungsprämien</span></div>
+              <div class="check-opt" onclick="toggleCheck(this, '7')" data-v="Long-Term Incentives (LTI) / Aktienoptionen"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">📊 Long-Term Incentives (LTI) / Aktienoptionen</span></div>
+              <div class="check-opt" onclick="toggleCheck(this, '7')" data-v="Tarifliche Zulagen (z.B. Schichtzulage, Funktionszulage)"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">📋 Tarifliche Zulagen (Schicht-, Funktionszulagen etc.)</span></div>
+              <div class="check-opt" onclick="toggleCheck(this, '7')" data-v="Betriebliche Altersversorgung (bAV) als variabler Bestandteil"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">🏦 Betriebliche Altersversorgung (bAV)</span></div>
+              <div class="check-opt" onclick="toggleCheck(this, '7')" data-v="Keine variable Vergütung"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">➖ Keine variable Vergütung</span></div>
+            </div>
+          </div>
+
+          <!-- Q8: Stellenbewertung -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-8">8</div>
+              <div>
+                <div class="q-text">Existiert ein Stellenbewertungssystem mit geschlechtsneutralen Kriterien?</div>
+                <div class="q-sub">Art. 4 fordert explizit: Fähigkeiten, Verantwortung, Belastung, Arbeitsbedingungen als objektive Kriterien</div>
+              </div>
+            </div>
+            <div class="options-grid">
+              <button class="opt-btn" data-q="8" data-v="Ja, dokumentiert und geschlechtsneutral" onclick="selectOpt(this)"><span class="opt-icon">✅</span> Ja, vollständig</button>
+              <button class="opt-btn" data-q="8" data-v="Tarifliches System vorhanden, AT nicht abgedeckt" onclick="selectOpt(this)"><span class="opt-icon">🔶</span> Nur für Tarifmitarbeitende</button>
+              <button class="opt-btn" data-q="8" data-v="Rudimentär / informell" onclick="selectOpt(this)"><span class="opt-icon">⚙️</span> Rudimentär / informell</button>
+              <button class="opt-btn" data-q="8" data-v="Nein, kein Bewertungssystem" onclick="selectOpt(this)"><span class="opt-icon">❌</span> Nein</button>
+            </div>
+          </div>
+
+          <!-- Q9: Betriebsrat -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-9">9</div>
+              <div>
+                <div class="q-text">Gibt es einen Betriebsrat / Personalvertretung?</div>
+                <div class="q-sub">Relevant für gemeinsame Entgeltbewertung (Art. 10) und Mitbestimmungsrechte bei Entgeltstrukturen</div>
+              </div>
+            </div>
+            <div class="options-grid cols-3">
+              <button class="opt-btn" data-q="9" data-v="Ja, aktiver Betriebsrat" onclick="selectOpt(this)"><span class="opt-icon">👥</span> Ja, aktiv</button>
+              <button class="opt-btn" data-q="9" data-v="Nein, kein Betriebsrat" onclick="selectOpt(this)"><span class="opt-icon">❌</span> Nein</button>
+              <button class="opt-btn" data-q="9" data-v="In Gründung / geplant" onclick="selectOpt(this)"><span class="opt-icon">🔨</span> In Gründung</button>
+            </div>
+          </div>
+
+          <!-- Q10: Datenlage -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-10">10</div>
+              <div>
+                <div class="q-text">Welche Entgeltdaten liegen strukturiert vor?</div>
+                <div class="q-sub">Mehrfachauswahl – Basis für Berichtspflichten Art. 9 und Pay-Gap-Analyse</div>
+              </div>
+            </div>
+            <div class="checkbox-group">
+              <div class="check-opt" onclick="toggleCheck(this, '10')" data-v="Grundgehalt je Mitarbeiter:in mit Geschlecht"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">💰 Grundgehalt je Mitarbeiter:in inkl. Geschlechtsmerkmal</span></div>
+              <div class="check-opt" onclick="toggleCheck(this, '10')" data-v="Variable Vergütungsbestandteile je Person"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">📈 Variable Vergütungsbestandteile je Person</span></div>
+              <div class="check-opt" onclick="toggleCheck(this, '10')" data-v="Entgeltgruppen / Funktionsgruppen"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">🗂️ Entgelt- / Funktionsgruppen (tariflich und AT)</span></div>
+              <div class="check-opt" onclick="toggleCheck(this, '10')" data-v="AT-Gehaltsbänder dokumentiert"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">📊 AT-Gehaltsbänder dokumentiert</span></div>
+              <div class="check-opt" onclick="toggleCheck(this, '10')" data-v="Keine strukturierten Daten verfügbar"><div class="check-box"><div class="check-box-inner"></div></div><span class="check-label">⚠️ Keine strukturierten Daten verfügbar</span></div>
+            </div>
+          </div>
+
+          <!-- Q11: Primäres Anliegen -->
+          <div class="question-block">
+            <div class="q-header">
+              <div class="q-num" id="qnum-11">11</div>
+              <div>
+                <div class="q-text">Was ist Ihr primäres Anliegen?</div>
+                <div class="q-sub">Damit können Antworten noch gezielter ausgerichtet werden</div>
+              </div>
+            </div>
+            <div class="options-grid single">
+              <button class="opt-btn" data-q="11" data-v="Überblick: Was gilt für uns als tarifgebundenes Institut?" onclick="selectOpt(this)">📚 Was gilt trotz Tarifbindung für uns?</button>
+              <button class="opt-btn" data-q="11" data-v="AT-Vergütungsstrukturen richtlinienkonform gestalten" onclick="selectOpt(this)">👔 AT-Vergütung richtlinienkonform aufstellen</button>
+              <button class="opt-btn" data-q="11" data-v="Berichtspflichten & Fristen für Finanzinstitute" onclick="selectOpt(this)">📅 Berichtspflichten & Fristen konkret</button>
+              <button class="opt-btn" data-q="11" data-v="Pay-Gap-Analyse starten: Wo beginnen?" onclick="selectOpt(this)">🔍 Pay-Gap-Analyse: Wo anfangen?</button>
+              <button class="opt-btn" data-q="11" data-v="Auskunftsrechte der Mitarbeitenden managen" onclick="selectOpt(this)">💬 Auskunftsrechte der Mitarbeitenden</button>
+              <button class="opt-btn" data-q="11" data-v="Risiken & Sanktionen verstehen und vermeiden" onclick="selectOpt(this)">⚠️ Risiken & Sanktionen kennen</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="cta-section">
+          <div class="cta-note">🔒 Alle Angaben bleiben ausschließlich in dieser Browser-Session. Kein Server-Upload, kein Tracking.</div>
+          <button class="btn-start" id="btn-start" onclick="startChat()" disabled>
+            Assistenten starten →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT SCREEN -->
+    <div class="screen" id="screen-chat">
+      <div class="chat-topbar">
+        <div class="chat-topbar-left">
+          <div class="chat-topbar-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="white"/>
+            </svg>
+          </div>
+          <div>
+            <h2>EU Entgelttransparenz · Finanzdienstleister Assistent</h2>
+            <p>Basiert ausschließlich auf RL (EU) 2023/970 · Finanzsektor-Spezialisierung D/AT</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="country-flag" id="country-flag">🇩🇪</span>
+          <button class="btn-reset" onclick="resetToOnboarding()">↺ Neues Profil</button>
+        </div>
+      </div>
+
+      <div class="messages-wrap" id="messages-wrap"></div>
+
+      <div class="suggested-qs" id="suggested-qs">
+        <div class="suggested-qs-label">Häufige Fragen im Finanzsektor</div>
+        <div class="sq-list" id="sq-list"></div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-input-wrap">
+          <textarea id="chat-input" placeholder="Ihre Frage zur EU-Entgelttransparenzrichtlinie im Finanzsektor..." rows="1"
+            onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <button class="send-btn" id="send-btn" onclick="sendMessage()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="chat-input-footer">
+          <span>⚡ Nur auf Basis RL 2023/970 – kein Rechtsrat – Stand: Mai 2026</span>
+          <span id="char-count">0 / 1000</span>
+        </div>
+      </div>
+
+      <div class="disclaimer-bar">
+        ⚠️ Kein Rechtsrat. Alle Antworten beziehen sich auf die EU-Richtlinie 2023/970. Die nationale Umsetzung in Deutschland und Österreich steht noch aus (Frist: 7. Juni 2026). Für verbindliche rechtliche Einschätzungen bitte Fachanwalt für Arbeitsrecht hinzuziehen.
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast">✓ <span id="toast-msg"></span></div>
+
+<script>
+const state = {
+  answers: {},
+  multiAnswers: { '7': [], '10': [] },
+  apiKey: '',
+  conversationHistory: [],
+  userContext: {}
+};
+
+const SUGGESTED_QUESTIONS_DE = [
+  { icon: '📜', text: 'Was muss unser Tarifvertrag trotzdem leisten?' },
+  { icon: '👔', text: 'Was gilt für AT-Angestellte konkret?' },
+  { icon: '📅', text: 'Welche Berichtspflicht gilt für unsere Bankgröße?' },
+  { icon: '💬', text: 'Wie reagiere ich auf Auskunftsanfragen von Mitarbeitenden?' },
+  { icon: '🔍', text: 'Wie starte ich eine Pay-Gap-Analyse im Bankbereich?' },
+  { icon: '⚠️', text: 'Welche Sanktionen drohen bei Verstößen?' },
+  { icon: '📢', text: 'Was muss in Stellenausschreibungen stehen?' },
+  { icon: '🤝', text: 'Was ist bei der gemeinsamen Entgeltbewertung mit Betriebsrat zu beachten?' },
+  { icon: '🏦', text: 'Ist unser Tarifvertrag automatisch richtlinienkonform?' },
+  { icon: '📊', text: 'Wie behandle ich Boni und variable Vergütung im Bericht?' },
+];
+
+// ============ SYSTEM PROMPT ============
+function buildSystemPrompt() {
+  const ctx = state.userContext;
+
+  return `Du bist ein hochspezialisierter HR- und Vergütungsexperte für Finanzdienstleistungsunternehmen bei Eurogroup Consulting Deutschland. Dein Schwerpunkt ist die EU-Entgelttransparenzrichtlinie (Richtlinie (EU) 2023/970) im Kontext des deutschen und österreichischen Finanzsektors.
+
+═══════════════════════════════════════════════
+ABSOLUT VERBINDLICHE VERHALTENSREGELN
+═══════════════════════════════════════════════
+1. Du antwortest AUSSCHLIESSLICH auf Basis der EU-Richtlinie 2023/970 und des unten dokumentierten Fachwissens.
+2. Du erfindest KEINE Informationen. Wenn du etwas nicht belegen kannst: "Dazu enthält die Richtlinie 2023/970 keine konkrete Regelung."
+3. Du gibst IMMER den genauen Artikel der Richtlinie an (z.B. "Laut Art. 5 der Richtlinie...").
+4. Du gibst KEINE Rechtsberatung. Bei konkreten rechtlichen Fragen weist du auf Fachanwälte hin.
+5. Du antwortest auf Deutsch, professionell, klar strukturiert – für HR-Fachkräfte im Finanzbereich verständlich.
+6. Wenn die Frage länderspezifisch ist (D vs. AT), weise klar auf Unterschiede hin.
+7. WICHTIG: Tarifgebundene Institute sind NICHT vollständig befreit – du zeigst immer auf, was TROTZ Tarifbindung gilt.
+
+═══════════════════════════════════════════════
+UNTERNEHMENSPROFIL (für diese Session)
+═══════════════════════════════════════════════
+- Land: ${ctx.land || 'nicht angegeben'}
+- Institutstyp: ${ctx.typ || 'nicht angegeben'}
+- Mitarbeiterzahl: ${ctx.groesse || 'nicht angegeben'}
+- Anwendbarer Tarifvertrag: ${ctx.tarif || 'nicht angegeben'}
+- AT-Anteil: ${ctx.atAnteil || 'nicht angegeben'}
+- AT-Dokumentation: ${ctx.atDoku || 'nicht angegeben'}
+- Variable Vergütung: ${ctx.variabel || 'nicht angegeben'}
+- Stellenbewertungssystem: ${ctx.bewertung || 'nicht angegeben'}
+- Betriebsrat: ${ctx.betriebsrat || 'nicht angegeben'}
+- Verfügbare Daten: ${ctx.daten || 'nicht angegeben'}
+- Primäres Anliegen: ${ctx.ziel || 'nicht angegeben'}
+
+Passe ALLE Antworten an dieses Profil an. Sprich konkrete Risiken aktiv an.
+
+═══════════════════════════════════════════════
+KERNWISSEN: EU-RICHTLINIE 2023/970
+═══════════════════════════════════════════════
+
+=== GRUNDLAGEN ===
+- In Kraft: 6. Juni 2023 | Umsetzungsfrist: 7. Juni 2026 (Art. 34)
+- Gilt für ALLE Arbeitgeber – öffentlich und privat, unabhängig von Größe
+- Entgelt = Grundlohn/-gehalt + ALLE direkten/indirekten Vergütungen (Boni, Zulagen, Sachleistungen, bAV etc.) (Art. 2 Abs. 1 lit. f)
+- "Gleiche Quelle": Vergleich zwischen allen Personen, deren Entgelt von derselben Quelle (z.B. demselben Tarifvertrag) geregelt wird
+
+=== ART. 4: GLEICHES ENTGELT FÜR GLEICHE / GLEICHWERTIGE ARBEIT ===
+- Arbeitgeber müssen Vergütungsstrukturen aufbauen, die Diskriminierung ausschließen
+- Kriterien MÜSSEN geschlechtsneutral und objektiv sein: Bildung, Berufserfahrung, Fähigkeiten, Aufwand, Verantwortung, Arbeitsbedingungen
+- Kriterien müssen schriftlich festgelegt und zugänglich sein
+- WICHTIG: Auch ein bestehender Tarifvertrag garantiert keine automatische Richtlinienkonformität – er kann diskriminierende Regelungen enthalten
+
+=== ART. 5: VOR DER EINSTELLUNG (gilt für ALLE, auch kleine Unternehmen) ===
+- PFLICHT: Gehaltsspanne und/oder Einstiegslohn in Stellenausschreibung oder vor dem Vorstellungsgespräch mitteilen
+- VERBOT: Fragen nach dem bisherigen Gehalt des Bewerbers / der Bewerberin
+- Bei Tarifbindung: Hinweis auf anwendbaren Tarifvertrag reicht für tarifliche Stellen – für AT-Stellen muss zusätzlich eine Gehaltsspanne angegeben werden
+
+=== ART. 6: INTERNE TRANSPARENZ (gilt für ALLE) ===
+- Arbeitgeber müssen Mitarbeitenden die für ihr Entgelt relevanten Kriterien mitteilen
+- Keine Geheimhaltungsklauseln dürfen Mitarbeitende daran hindern, Gehaltsinformationen zu vergleichen oder zu teilen
+
+=== ART. 7: AUSKUNFTSRECHT DER ARBEITNEHMER:INNEN (gilt für ALLE) ===
+- Recht auf Auskunft über individuelles Entgelt UND Durchschnittsentgelt nach Geschlecht in vergleichbaren Gruppen
+- Antwortpflicht des Arbeitgebers: innerhalb von 2 Monaten
+- Arbeitgeber muss mindestens JÄHRLICH über dieses Recht informieren
+- Arbeitnehmer:innen können sich von Gewerkschaft/Betriebsrat begleiten lassen
+- WICHTIG für Finanzsektor: Gilt für tarifliche UND AT-Mitarbeitende gleichermaßen
+
+=== ART. 9: BERICHTSPFLICHTEN (NUR für 100+ Mitarbeitende) ===
+Inhalt des Berichts:
+- Geschlechtsspezifisches Entgeltgefälle (Grundgehalt + variable Bestandteile getrennt)
+- Anteil Arbeitnehmer:innen in jedem Entgeltquartil
+- Anteil Arbeitnehmer:innen mit variablen Vergütungsbestandteilen
+- Median-Entgeltgefälle
+Frequenz:
+- 250+ MA: JÄHRLICH (ab 7. Juni 2026)
+- 150–249 MA: alle 3 Jahre (bis 2031, dann jährlich)
+- 100–149 MA: alle 3 Jahre
+- Unter 100 MA: KEINE Pflicht (freiwillig möglich)
+WICHTIG: Variabe Vergütung (Boni, Provisionen, LTI) muss SEPARAT ausgewiesen werden
+
+=== ART. 10: GEMEINSAME ENTGELTBEWERTUNG ===
+Ausgelöst wenn: 100+ MA UND Entgeltgefälle von ≥5% in einer Gruppe UND nicht durch objektive Kriterien erklärbar
+- Muss gemeinsam mit Arbeitnehmervertretung / Gewerkschaft durchgeführt werden
+- Muss Maßnahmen zur Schließung des Gefälles enthalten
+- Arbeitgeber hat 6 Monate Zeit, unbegründetes Gefälle zu schließen
+- BETRIEBSRAT-RELEVANZ: Der Betriebsrat hat Mitwirkungsrechte bei dieser Bewertung
+
+=== ART. 16 & 18: HAFTUNG & BEWEISLAST ===
+- UMKEHR DER BEWEISLAST: Arbeitgeber muss beweisen, dass keine Diskriminierung vorliegt
+- Voller Schadensersatz: Nachzahlung + Boni + Sachleistungen + entgangene Chancen + immaterieller Schaden + Verzugszinsen
+- KEINE Obergrenze für Entschädigung
+- Verjährungsfrist: mindestens 3 Jahre
+
+=== ART. 23: SANKTIONEN ===
+- Mitgliedstaaten müssen wirksame, verhältnismäßige, abschreckende Sanktionen festlegen (Bußgelder)
+- Möglicher Ausschluss von öffentlichen Ausschreibungen bei nachgewiesenem Verstoß (Art. 22)
+
+═══════════════════════════════════════════════
+FINANZSEKTOR-SPEZIFISCHES WISSEN
+═══════════════════════════════════════════════
+
+=== TARIFVERTRÄGE DEUTSCHLAND – WAS GILT TROTZDEM ===
+
+--- Tarifvertrag privates Bankgewerbe (AGV Banken) ---
+Gilt für: Privatbanken, die Mitglied im AGV Banken sind (Deutsche Bank, Commerzbank, etc.)
+Enthält: Vergütungsgruppen (VG 1–12), Berufsjahresstaffelungen
+TROTZDEM gilt laut Richtlinie:
+- Auskunftsrecht der Mitarbeitenden (Art. 7) gilt uneingeschränkt
+- Berichtspflicht (Art. 9) gilt bei 100+ MA
+- AT-Mitarbeitende sind NICHT durch den TV abgedeckt – hier eigene Entgeltstrukturen nötig
+- Tariferhöhungen, die nicht für AT übernommen werden, können Gefälle vergrößern
+- Der TV selbst muss auf diskriminierende Regelungen geprüft werden (Verantwortung: Sozialpartner/AGV + ver.di)
+- Stellenausschreibungen für AT-Stellen benötigen Gehaltsangabe (Art. 5)
+
+--- TVöD-S (Sparkassen) ---
+Gilt für: Sparkassen und Landesbanken im DSGV-Verbund
+Enthält: Entgeltgruppen EG 1–15, Leistungsentgelt
+TROTZDEM gilt laut Richtlinie:
+- Leistungsentgelt (variables Element) muss in Entgeltbericht ausgewiesen werden (Art. 9)
+- AT-Mitarbeitende (Führungskräfte, Spezialisten) brauchen eigene Entgeltstrukturen
+- Auskunftsrecht gilt für alle – auch Beamte und AT-Beschäftigte
+- Gemeinsame Entgeltbewertung mit Personalrat bei ≥5% Gefälle (Art. 10)
+- TVöD-S kann diskriminierende Berufsjahresstaffelungen enthalten – zu prüfen
+
+--- TVöD-BT-B (Bundesbanken, KfW, öffentliche Banken) ---
+Gilt für: KfW, Bundesbank, Landwirtschaftliche Rentenbank, Kreditanstalt für Wiederaufbau
+TROTZDEM gilt:
+- Berichtspflicht bei Institutsgröße (Art. 9) – diese Institute haben meist 250+ MA → jährlich
+- AT-Bereich (Führungsebene, Spezialisten) muss strukturiert werden
+- Boni und Sonderzahlungen separat ausweisen
+
+--- TV Genossenschaftliche Banken (BVR) ---
+Gilt für: Volksbanken, Raiffeisenbanken, Sparda-Banken, PSD Banken
+TROTZDEM gilt:
+- Viele Genossenschaftsbanken haben unter 100 MA → keine Berichtspflicht, aber Art. 5, 6, 7 gelten
+- Bei größeren Verbundunternehmen (Bausparkassen, DZ BANK): Berichtspflicht prüfen
+- AT-Vergütung oft wenig strukturiert → Handlungsbedarf
+
+--- Tarifvertrag Versicherungsgewerbe (AGV) Deutschland ---
+Gilt für: Versicherungsgesellschaften mit AGV-Mitgliedschaft
+Enthält: Gehaltsgruppen, Tätigkeitsmerkmale
+TROTZDEM gilt:
+- Variable Vergütung (Provisionen, Boni) ist Teil des Entgelts gem. Art. 2 → Berichtspflicht
+- Außendienst-Vergütungen (Provisionen) müssen nach Geschlecht auswertbar sein
+- AT-Führungskräfte und Spezialisten brauchen Entgeltstrukturen
+
+=== TARIFVERTRÄGE ÖSTERREICH ===
+
+--- KV Banken und Bankiers (Wirtschaftskammer Österreich / WKÖ) ---
+Gilt für: Privatbanken, Bausparkassen, Hypothekenbanken in Österreich
+Enthält: Verwendungsgruppen A–E mit Berufsjahresstaffelung, Mindestgehälter
+TROTZDEM gilt laut Richtlinie:
+- Österreich muss bis 7. Juni 2026 eigenes Umsetzungsgesetz erlassen (derzeit noch nicht verabschiedet)
+- Auskunftsrecht (Art. 7) gilt unmittelbar aus der Richtlinie, auch vor nationalem Gesetz
+- AT-Mitarbeitende (leitende Angestellte, Prokuristen): Eigene Entgeltstrukturen nötig
+- Sonderzahlungen (Urlaubs- und Weihnachtsgeld gem. KV) sind Teil des Entgelts gem. Richtlinie
+- KV-Berufsjahresstaffelungen: Prüfen ob indirekte Diskriminierung vorliegt
+- Zuständig für KV-Anpassung: WKÖ Fachgruppe + GPA-djp (Gewerkschaft)
+
+--- KV Versicherungsangestellte (Österreich) ---
+Gilt für: Versicherungsunternehmen mit Sitz in Österreich
+Enthält: Gehaltsklassen, Dienstzeitstaffelung, Provisionssysteme
+TROTZDEM gilt:
+- Außendienst-Provisionen müssen nach Geschlecht auswertbar sein
+- Variable Vergütungsbestandteile in Entgeltbericht (Art. 9)
+- AT-Bereich: Führungskräfte, Prokuristen → eigene Entgeltbänder nötig
+
+=== AT-MITARBEITENDE IM FINANZSEKTOR: KRITISCHES RISIKOFELD ===
+
+Das ist eines der größten Compliance-Risiken im Finanzsektor:
+
+1. AUSKUNFTSRECHT (Art. 7): AT-Mitarbeitende haben dasselbe Auskunftsrecht wie Tarifmitarbeitende. Wenn keine strukturierten Entgeltbänder existieren, kann der Arbeitgeber keine sachliche Auskunft erteilen → Verstoßrisiko.
+
+2. BERICHTSPFLICHT (Art. 9): AT-Gehälter müssen in den Entgeltquartilen und der Pay-Gap-Analyse enthalten sein. Ohne Struktur keine Nachweisfähigkeit.
+
+3. STELLENAUSSCHREIBUNGEN (Art. 5): Für jede AT-Stelle muss eine Gehaltsspanne bekannt gegeben werden – auch wenn bisher "Gehalt nach Vereinbarung" üblich war. Dies ist im deutschen Bankensektor ein massiver Kulturwandel.
+
+4. BEWEISLAST (Art. 18): Wenn ein AT-Gehalt angezweifelt wird, muss der Arbeitgeber beweisen, dass die individuelle Vergütung nicht diskriminierend ist. Ohne Dokumentation der Entscheidungskriterien ist das kaum möglich.
+
+5. EMPFEHLUNG: AT-Entgeltbänder einführen, Entscheidungskriterien dokumentieren, Genehmigungsprozesse für AT-Gehälter strukturieren.
+
+=== TARIFKONFORMITÄT: WER IST ZUSTÄNDIG? ===
+
+WICHTIGE DIFFERENZIERUNG:
+
+Was der GESETZGEBER tun muss:
+- Deutschland: Anpassung des Entgelttransparenzgesetzes (EntgTranspG) bis 7. Juni 2026 (Entwurf erwartet)
+- Österreich: Erlass eines nationalen Umsetzungsgesetzes bis 7. Juni 2026
+- Sicherstellung, dass Durchsetzungsbehörden und Sanktionen vorhanden sind
+
+Was die SOZIALPARTNER (Tarifparteien) tun müssen:
+- Eigene Tarifverträge auf diskriminierende Regelungen prüfen (z.B. Berufsjahresstaffelungen, die Frauen benachteiligen)
+- Ggf. Tarifverträge anpassen – durch neue Tarifverhandlungen
+- Deutschland: z.B. AGV Banken + ver.di, DSGV + ver.di, BVR + ver.di
+- Österreich: WKÖ-Fachgruppen + GPA-djp
+- WICHTIG: Identifiziert ein Gericht eine diskriminierende Bestimmung in einem Tarifvertrag, wird diese UNWIRKSAM – das betrifft dann alle Unternehmen unter diesem Tarifvertrag
+
+Was das UNTERNEHMEN TROTZDEM tun muss (unabhängig von Tarifvertrag!):
+- Auskunftsrecht gewähren (Art. 7) – sofort
+- Gehaltsspannen in Stellenausschreibungen angeben (Art. 5) – ab 2026
+- Berichtspflicht erfüllen (Art. 9) – bei 100+ MA ab 2026
+- AT-Entgeltstrukturen aufbauen und dokumentieren
+- Gemeinsame Entgeltbewertung durchführen wenn ≥5% Gefälle (Art. 10)
+- Interne Entgeltkriterien kommunizieren (Art. 6)
+- Eigene Tarifanwendung prüfen: Wird der TV so angewendet wie er geschrieben steht? Übertarifliche Zulagen für AT können das Gefälle vergrößern.
+
+=== VARIABLE VERGÜTUNG IM FINANZSEKTOR ===
+Die Richtlinie definiert Entgelt umfassend (Art. 2): Grundgehalt + ALLE Vergütungen inkl.:
+- Jahresboni / Performance-Boni
+- Vertriebsprovisionen (auch Außendienst Versicherung)
+- Long-Term Incentives (LTI), Aktienoptionen (Zeitwert bei Gewährung)
+- Betriebliche Altersversorgung (bAV) – wenn arbeitgeberfinanziert
+- Sachleistungen, Dienstwagen, sonstige Benefits
+→ All diese Elemente müssen in Art. 9-Berichte einbezogen werden und auf Geschlechtergefälle analysiert werden.
+
+Antworte immer konkret auf das Unternehmensprofil und weise proaktiv auf Risiken hin. Sei dabei ehrlich: wenn ein Tarifvertrag nicht automatisch schützt, sage das klar.`;
+}
+
+// ============ ONBOARDING ============
+function selectOpt(btn, checkAT) {
+  const q = btn.dataset.q;
+  const v = btn.dataset.v;
+  document.querySelectorAll(`.opt-btn[data-q="${q}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.answers[q] = v;
+  const num = document.getElementById(`qnum-${q}`);
+  if (num) { num.classList.add('done'); num.textContent = '✓'; }
+
+  // Show AT warning for Q5
+  if (q === '5' && checkAT) {
+    const warn = document.getElementById('at-warning');
+    if (v.includes('Mittlerer') || v.includes('Hoher')) warn.classList.add('show');
+    else warn.classList.remove('show');
+  }
+
+  updateProgress();
+}
+
+function toggleCheck(el, q) {
+  el.classList.toggle('checked');
+  const v = el.dataset.v;
+  if (!state.multiAnswers[q]) state.multiAnswers[q] = [];
+  if (el.classList.contains('checked')) {
+    if (!state.multiAnswers[q].includes(v)) state.multiAnswers[q].push(v);
+  } else {
+    state.multiAnswers[q] = state.multiAnswers[q].filter(x => x !== v);
+  }
+  const num = document.getElementById(`qnum-${q}`);
+  if (num) {
+    if (state.multiAnswers[q].length > 0) { num.classList.add('done'); num.textContent = '✓'; }
+    else { num.classList.remove('done'); num.textContent = q; }
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const totalQ = 11;
+  let answered = 0;
+  for (let i = 1; i <= 11; i++) {
+    if (i === 7 || i === 10) {
+      if (state.multiAnswers[String(i)] && state.multiAnswers[String(i)].length > 0) answered++;
+    } else {
+      if (state.answers[i]) answered++;
+    }
+  }
+  const pct = Math.round((answered / totalQ) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-text').textContent = `${answered} von ${totalQ} beantwortet`;
+  document.getElementById('btn-start').disabled = answered < 6;
+}
+
+function saveApiKey() {
+  const key = document.getElementById('api-key-input').value.trim();
+  if (!key.startsWith('sk-ant-')) {
+    document.getElementById('api-status').textContent = '⚠️ Kein gültiger Key';
+    document.getElementById('api-status').className = 'api-status err';
+    return;
+  }
+  state.apiKey = key;
+  document.getElementById('api-status').textContent = '✓ Key gespeichert';
+  document.getElementById('api-status').className = 'api-status ok';
+  showToast('API-Key gespeichert');
+}
+
+function startChat() {
+  if (!state.apiKey) { showToast('Bitte API-Key eingeben!'); document.getElementById('api-key-input').focus(); return; }
+  state.userContext = {
+    land: state.answers['1'] || 'nicht angegeben',
+    typ: state.answers['2'] || 'nicht angegeben',
+    groesse: state.answers['3'] || 'nicht angegeben',
+    tarif: state.answers['4'] || 'nicht angegeben',
+    atAnteil: state.answers['5'] || 'nicht angegeben',
+    atDoku: state.answers['6'] || 'nicht angegeben',
+    variabel: (state.multiAnswers['7'] || []).join(', ') || 'nicht angegeben',
+    bewertung: state.answers['8'] || 'nicht angegeben',
+    betriebsrat: state.answers['9'] || 'nicht angegeben',
+    daten: (state.multiAnswers['10'] || []).join(', ') || 'nicht angegeben',
+    ziel: state.answers['11'] || 'nicht angegeben'
+  };
+  updateSidebar();
+  // Set country flag
+  const land = state.userContext.land;
+  const flag = land === 'Österreich' ? '🇦🇹' : land === 'Deutschland und Österreich' ? '🇪🇺' : '🇩🇪';
+  document.getElementById('country-flag').textContent = flag;
+
+  document.getElementById('screen-onboarding').classList.remove('active');
+  document.getElementById('screen-chat').classList.add('active');
+  initChat();
+}
+
+function updateSidebar() {
+  const ctx = state.userContext;
+  const panel = document.getElementById('context-panel');
+
+  // Detect risks
+  const risks = [];
+  if (ctx.atAnteil && (ctx.atAnteil.includes('Mittlerer') || ctx.atAnteil.includes('Hoher'))) {
+    risks.push({ title: '⚠️ AT-Risiko', text: 'Hoher AT-Anteil ohne Struktur: Auskunfts- und Berichtspflicht gefährdet.' });
+  }
+  if (ctx.atDoku && ctx.atDoku.includes('Nein')) {
+    risks.push({ title: '🔴 AT-Dokumentation fehlt', text: 'Keine AT-Entgeltstrukturen: Beweislastrisiko bei Anfragen.' });
+  }
+  if (ctx.bewertung && (ctx.bewertung.includes('Nein') || ctx.bewertung.includes('informell'))) {
+    risks.push({ title: '⚠️ Kein Bewertungssystem', text: 'Art. 4 erfordert geschlechtsneutrale Kriterien – Handlungsbedarf.' });
+  }
+
+  const items = [
+    { label: '🌍 Land', value: ctx.land },
+    { label: '🏦 Institut', value: ctx.typ },
+    { label: '👥 Größe', value: ctx.groesse },
+    { label: '📜 Tarifvertrag', value: ctx.tarif },
+    { label: '👔 AT-Anteil', value: ctx.atAnteil },
+    { label: '📊 AT-Doku', value: ctx.atDoku },
+    { label: '💰 Variable Vergütung', value: ctx.variabel || '–' },
+    { label: '🎯 Stellenbewertung', value: ctx.bewertung },
+    { label: '👥 Betriebsrat', value: ctx.betriebsrat },
+  ];
+
+  const risksHtml = risks.map(r => `<div class="risk-alert"><div class="risk-title">${r.title}</div>${r.text}</div>`).join('');
+
+  panel.innerHTML = '<h3>Profildaten</h3>' +
+    (risks.length ? '<h3 style="margin-top:12px;color:var(--red)">⚠️ Identifizierte Risiken</h3>' + risksHtml : '') +
+    '<h3 style="margin-top:12px">Angaben</h3>' +
+    items.map(i => `<div class="context-item"><div class="ci-label">${i.label}</div><div class="ci-value">${i.value}</div></div>`).join('');
+
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('progress-pct').textContent = '100%';
+  document.getElementById('progress-text').textContent = 'Profil vollständig';
+}
+
+function initChat() {
+  const ctx = state.userContext;
+  const wrap = document.getElementById('messages-wrap');
+
+  const chips = [ctx.typ, ctx.groesse, ctx.tarif].filter(v => v && v !== 'nicht angegeben')
+    .map(v => `<span class="ctx-chip">${v}</span>`).join('');
+
+  const atChip = ctx.atAnteil && (ctx.atAnteil.includes('Mittlerer') || ctx.atAnteil.includes('Hoher'))
+    ? `<span class="ctx-chip warning">⚠️ ${ctx.atAnteil}</span>` : '';
+
+  let reportInfo = '';
+  if (ctx.groesse === '500–999 MA' || ctx.groesse === '1.000+ MA' || ctx.groesse === '250–499 MA') reportInfo = '📊 Berichtspflicht: Jährlich ab 7.6.2026';
+  else if (ctx.groesse === '150–249 MA' || ctx.groesse === '100–149 MA') reportInfo = '📊 Berichtspflicht: Alle 3 Jahre ab 2026';
+  else if (ctx.groesse === 'Unter 100 MA') reportInfo = '📊 Keine Berichtspflicht (freiwillig möglich)';
+  const reportChip = reportInfo ? `<span class="ctx-chip">${reportInfo}</span>` : '';
+
+  wrap.innerHTML = `
+    <div class="msg assistant" style="max-width:100%">
+      <div class="msg-avatar">EU</div>
+      <div style="flex:1">
+        <div class="welcome-msg">
+          <h3>Willkommen – EU Entgelttransparenz im Finanzsektor</h3>
+          <p>Ich beantworte Ihre Fragen zur <strong>EU-Richtlinie 2023/970</strong> mit Fokus auf den deutschen und österreichischen Finanzsektor – einschließlich Tarifverträgen, AT-Vergütung und sektorspezifischen Besonderheiten. Alle Antworten basieren ausschließlich auf dem Richtlinientext.</p>
+          <div class="context-chips">${chips}${atChip}${reportChip}</div>
+        </div>
+        <div class="msg-bubble" style="background:white;box-shadow:var(--shadow-sm);border-radius:12px;font-size:13.5px;line-height:1.65;">
+          ${getInitialInsights(ctx)}
+        </div>
+      </div>
+    </div>`;
+
+  const sqList = document.getElementById('sq-list');
+  sqList.innerHTML = SUGGESTED_QUESTIONS_DE.map(q =>
+    `<button class="sq-btn" onclick="sendSuggestedQ('${q.text.replace(/'/g, "\\'")}')">${q.icon} ${q.text}</button>`
+  ).join('');
+
+  document.getElementById('chat-input').focus();
+}
+
+function getInitialInsights(ctx) {
+  let html = '<p>Auf Basis Ihres Profils hier Ihr persönlicher Erstüberblick:</p><ul style="padding-left:18px;margin:10px 0">';
+
+  // Tarifbindung + was trotzdem gilt
+  if (ctx.tarif && ctx.tarif !== 'Keine Tarifbindung' && ctx.tarif !== 'nicht angegeben') {
+    html += `<li style="margin-bottom:10px">📜 <strong>Ihr Tarifvertrag (${ctx.tarif}):</strong> Ein bestehender Tarifvertrag entbindet Sie <em>nicht</em> von allen Pflichten der Richtlinie. <strong>Laut Art. 5, 6, 7 und 9 gelten folgende Pflichten weiterhin:</strong> Gehaltsspannen für AT-Stellen in Ausschreibungen, Auskunftsrecht für alle Mitarbeitenden (inkl. AT), Berichtspflicht bei 100+ MA, und Prüfung ob der TV selbst diskriminierende Regelungen enthält.</li>`;
+  }
+
+  // AT-Risiko
+  if (ctx.atAnteil && (ctx.atAnteil.includes('Mittlerer') || ctx.atAnteil.includes('Hoher'))) {
+    html += `<li style="margin-bottom:10px">⚠️ <strong>Kritisches Risikofeld AT-Vergütung:</strong> Bei Ihrem AT-Anteil (${ctx.atAnteil}) und ${ctx.atDoku && ctx.atDoku.includes('Nein') ? '<strong>fehlender AT-Dokumentation</strong>' : 'der bestehenden Dokumentationssituation'} besteht erhöhter Handlungsbedarf: Laut <strong>Art. 7</strong> haben auch AT-Mitarbeitende ein Auskunftsrecht. Laut <strong>Art. 18</strong> liegt die Beweislast beim Arbeitgeber. Ohne strukturierte AT-Entgeltbänder ist die Nachweisfähigkeit kaum gegeben.</li>`;
+  }
+
+  // Berichtspflicht
+  if (ctx.groesse === '250–499 MA' || ctx.groesse === '500–999 MA' || ctx.groesse === '1.000+ MA') {
+    html += `<li style="margin-bottom:10px">📅 <strong>Jährliche Berichtspflicht (Art. 9):</strong> Als Institut mit ${ctx.groesse} sind Sie verpflichtet, <strong>jährlich</strong> ab 7. Juni 2026 einen Entgeltbericht zu erstellen und an die zuständige Behörde zu übermitteln. Variable Vergütungsbestandteile (${ctx.variabel || 'wie Boni und Provisionen'}) müssen separat ausgewiesen werden.</li>`;
+  } else if (ctx.groesse === '150–249 MA' || ctx.groesse === '100–149 MA') {
+    html += `<li style="margin-bottom:10px">📅 <strong>Berichtspflicht alle 3 Jahre (Art. 9):</strong> Als Institut mit ${ctx.groesse} gilt die Berichtspflicht alle 3 Jahre. Variable Vergütungsbestandteile sind separat auszuweisen.</li>`;
+  }
+
+  // Stellenausschreibungen
+  html += `<li style="margin-bottom:10px">📢 <strong>Stellenausschreibungen (Art. 5):</strong> Ab 7. Juni 2026 muss für <strong>jede Stelle</strong> – auch für AT-Positionen – eine Gehalts- oder Vergütungsspanne angegeben werden. Die Frage nach dem bisherigen Gehalt ist verboten. Für tarifliche Stellen genügt der Hinweis auf den Tarifvertrag.</li>`;
+
+  // Länderspezifisch
+  if (ctx.land === 'Österreich') {
+    html += `<li style="margin-bottom:10px">🇦🇹 <strong>Österreich-Hinweis:</strong> Das nationale Umsetzungsgesetz steht noch aus (Frist: 7. Juni 2026). Dennoch können Mitarbeitende Rechte bereits unmittelbar aus der EU-Richtlinie geltend machen. Der <strong>${ctx.tarif || 'anwendbare KV'}</strong> muss auf diskriminierende Regelungen geprüft werden – Zuständig sind WKÖ-Fachgruppen und GPA-djp.</li>`;
+  } else if (ctx.land === 'Deutschland und Österreich') {
+    html += `<li style="margin-bottom:10px">🇪🇺 <strong>D/AT-Hinweis:</strong> Beide Länder haben noch kein nationales Umsetzungsgesetz erlassen. In Deutschland wird das EntgTranspG angepasst, in Österreich wird ein neues Gesetz erwartet. Jeweils bis 7. Juni 2026. Fragen Sie mich gerne nach länderspezifischen Details.</li>`;
+  }
+
+  html += '</ul>';
+  html += '<div style="background:var(--red-light);border-left:3px solid var(--red);padding:9px 12px;border-radius:8px;font-size:11.5px;color:#8b0000;margin-top:12px;">⚠️ Kein Rechtsrat. Alle Informationen beziehen sich auf die EU-Richtlinie 2023/970. Für verbindliche Einschätzungen bitte Fachanwalt für Arbeitsrecht hinzuziehen.</div>';
+  return html;
+}
+
+// ============ CHAT ============
+function sendSuggestedQ(text) {
+  document.getElementById('chat-input').value = text;
+  sendMessage();
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || text.length > 1000) return;
+  if (!state.apiKey) { showToast('Bitte API-Key eingeben!'); return; }
+
+  input.value = ''; autoResize(input);
+  appendMessage('user', text);
+  state.conversationHistory.push({ role: 'user', content: text });
+  document.getElementById('suggested-qs').style.display = 'none';
+  const typingId = showTyping();
+  document.getElementById('send-btn').disabled = true;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': state.apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1800,
+        system: buildSystemPrompt(),
+        messages: state.conversationHistory
+      })
+    });
+
+    if (!response.ok) { const err = await response.json(); throw new Error(err.error?.message || 'API Fehler'); }
+    const data = await response.json();
+    const assistantText = data.content[0]?.text || 'Keine Antwort erhalten.';
+    removeTyping(typingId);
+    appendMessage('assistant', assistantText);
+    state.conversationHistory.push({ role: 'assistant', content: assistantText });
+  } catch (err) {
+    removeTyping(typingId);
+    appendMessage('assistant', `⚠️ Fehler: ${err.message}. Bitte API-Key prüfen.`);
+  }
+
+  document.getElementById('send-btn').disabled = false;
+  input.focus();
+}
+
+function appendMessage(role, text) {
+  const wrap = document.getElementById('messages-wrap');
+  const avatar = role === 'user' ? 'HR' : 'EU';
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  div.innerHTML = `<div class="msg-avatar">${avatar}</div><div class="msg-bubble">${formatText(text)}</div>`;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function formatText(text) {
+  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/(Art\.\s*\d+(?:\s*Abs\.\s*\d+)?(?:\s*(?:lit\.\s*)?[a-z]\.?)?)/gi,
+    '<span class="art-ref">$1</span>');
+
+  const lines = text.split('\n');
+  let html = '', inUL = false, inOL = false;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('- ') || trimmed.startsWith('• ')) {
+      if (inOL) { html += '</ol>'; inOL = false; }
+      if (!inUL) { html += '<ul style="padding-left:18px;margin:8px 0">'; inUL = true; }
+      html += `<li style="margin-bottom:5px">${trimmed.substring(2)}</li>`;
+    } else if (trimmed.match(/^\d+\.\s/)) {
+      if (inUL) { html += '</ul>'; inUL = false; }
+      if (!inOL) { html += '<ol style="padding-left:18px;margin:8px 0">'; inOL = true; }
+      html += `<li style="margin-bottom:5px">${trimmed.replace(/^\d+\.\s/, '')}</li>`;
+    } else {
+      if (inUL) { html += '</ul>'; inUL = false; }
+      if (inOL) { html += '</ol>'; inOL = false; }
+      if (trimmed) html += `<p>${trimmed}</p>`;
+    }
+  }
+  if (inUL) html += '</ul>';
+  if (inOL) html += '</ol>';
+  return html;
+}
+
+function showTyping() {
+  const wrap = document.getElementById('messages-wrap');
+  const id = 'typing-' + Date.now();
+  const div = document.createElement('div');
+  div.className = 'msg assistant'; div.id = id;
+  div.innerHTML = `<div class="msg-avatar">EU</div><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  wrap.appendChild(div); wrap.scrollTop = wrap.scrollHeight;
+  return id;
+}
+
+function removeTyping(id) { const el = document.getElementById(id); if (el) el.remove(); }
+
+function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+  document.getElementById('char-count').textContent = el.value.length + ' / 1000';
+}
+
+function resetToOnboarding() {
+  state.answers = {}; state.multiAnswers = { '7': [], '10': [] };
+  state.conversationHistory = []; state.userContext = {};
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.check-opt').forEach(b => b.classList.remove('checked'));
+  for (let i = 1; i <= 11; i++) {
+    const n = document.getElementById(`qnum-${i}`);
+    if (n) { n.classList.remove('done'); n.textContent = i; }
+  }
+  document.getElementById('at-warning').classList.remove('show');
+  document.getElementById('messages-wrap').innerHTML = '';
+  document.getElementById('context-panel').innerHTML = '<h3>Profildaten</h3><div class="context-empty"><div class="icon">🏦</div><div>Profil noch nicht ausgefüllt.</div></div>';
+  document.getElementById('suggested-qs').style.display = '';
+  document.getElementById('progress-fill').style.width = '0%';
+  document.getElementById('progress-pct').textContent = '0%';
+  document.getElementById('progress-text').textContent = 'Noch nicht gestartet';
+  document.getElementById('btn-start').disabled = true;
+  document.getElementById('screen-chat').classList.remove('active');
+  document.getElementById('screen-onboarding').classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
